@@ -1,0 +1,97 @@
+horizon,period,strategy,cost_multiple,trades,gross_return,net_return,max_drawdown
+target_5m,holdout,Model,0,0,0,0,0
+target_5m,holdout,Buy and hold,0,1,0.0159361427847,0.0159361427847,-0.297137345249
+target_5m,holdout,No trade,0,0,0,0,0
+target_5m,holdout,Model,0.5,0,0,0,0
+target_5m,holdout,Buy and hold,0.5,1,0.0159361427847,0.0147177504487,-0.297137345249
+target_5m,holdout,No trade,0.5,0,0,0,0
+target_5m,holdout,Model,1,0,0,0,0
+target_5m,holdout,Buy and hold,1,1,0.0159361427847,0.0135008184312,-0.297137345249
+target_5m,holdout,No trade,1,0,0,0,0
+target_5m,holdout,Model,2,0,0,0,0
+target_5m,holdout,Buy and hold,2,1,0.0159361427847,0.0110713248623,-0.297137345249
+target_5m,holdout,No trade,2,0,0,0,0
+target_5m,post_legacy,Model,0,0,0,0,0
+target_5m,post_legacy,Buy and hold,0,1,-0.0724716554264,-0.0724716554264,-0.122396357516
+target_5m,post_legacy,No trade,0,0,0,0,0
+target_5m,post_legacy,Model,0.5,0,0,0,0
+target_5m,post_legacy,Buy and hold,0.5,1,-0.0724716554264,-0.0735840220199,-0.122396357516
+target_5m,post_legacy,No trade,0.5,0,0,0,0
+target_5m,post_legacy,Model,1,0,0,0,0
+target_5m,post_legacy,Buy and hold,1,1,-0.0724716554264,-0.0746950553735,-0.122396357516
+target_5m,post_legacy,No trade,1,0,0,0,0
+target_5m,post_legacy,Model,2,0,0,0,0
+target_5m,post_legacy,Buy and hold,2,1,-0.0724716554264,-0.0769131319367,-0.122396357516
+target_5m,post_legacy,No trade,2,0,0,0,0
+target_15m,holdout,Model,0,0,0,0,0
+target_15m,holdout,Buy and hold,0,1,0.0159361427847,0.0159361427847,-0.297137345249
+target_15m,holdout,No trade,0,0,0,0,0
+target_15m,holdout,Model,0.5,0,0,0,0
+target_15m,holdout,Buy and hold,0.5,1,0.0159361427847,0.0147177504487,-0.297137345249
+target_15m,holdout,No trade,0.5,0,0,0,0
+target_15m,holdout,Model,1,0,0,0,0
+target_15m,holdout,Buy and hold,1,1,0.0159361427847,0.0135008184312,-0.297137345249
+target_15m,holdout,No trade,1,0,0,0,0
+target_15m,holdout,Model,2,0,0,0,0
+target_15m,holdout,Buy and hold,2,1,0.0159361427847,0.0110713248623,-0.297137345249
+target_15m,holdout,No trade,2,0,0,0,0
+target_15m,post_legacy,Model,0,0,0,0,0
+target_15m,post_legacy,Buy and hold,0,1,-0.0724716554264,-0.0724716554264,-0.122396357516
+target_15m,post_legacy,No trade,0,0,0,0,0
+target_15m,post_legacy,Model,0.5,0,0,0,0
+target_15m,post_legacy,Buy and hold,0.5,1,-0.0724716554264,-0.0735840220199,-0.122396357516
+target_15m,post_legacy,No trade,0.5,0,0,0,0
+target_15m,post_legacy,Model,1,0,0,0,0
+target_15m,post_legacy,Buy and hold,1,1,-0.0724716554264,-0.0746950553735,-0.122396357516
+target_15m,post_legacy,No trade,1,0,0,0,0
+target_15m,post_legacy,Model,2,0,0,0,0
+target_15m,post_legacy,Buy and hold,2,1,-0.0724716554264,-0.0769131319367,-0.122396357516
+target_15m,post_legacy,No trade,2,0,0,0,0
+target_30m,holdout,Model,0,1,0.0213660420252,0.0213660420252,-0.000458693179799
+target_30m,holdout,Buy and hold,0,1,0.0159361427847,0.0159361427847,-0.297137345249
+target_30m,holdout,No trade,0,0,0,0,0
+target_30m,holdout,Model,0.5,1,0.0213660420252,0.0201411377174,-0.00059964021587
+target_30m,holdout,Buy and hold,0.5,1,0.0159361427847,0.0147177504487,-0.297137345249
+target_30m,holdout,No trade,0.5,0,0,0,0
+target_30m,holdout,Model,1,1,0.0213660420252,0.018917701533,-0.00119856172593
+target_30m,holdout,Buy and hold,1,1,0.0159361427847,0.0135008184312,-0.297137345249
+target_30m,holdout,No trade,1,0,0,0,0
+target_30m,holdout,Model,2,1,0.0213660420252,0.0164752229892,-0.0023942537909
+target_30m,holdout,Buy and hold,2,1,0.0159361427847,0.0110713248623,-0.297137345249
+target_30m,holdout,No trade,2,0,0,0,0
+target_30m,post_legacy,Model,0,0,0,0,0
+target_30m,post_legacy,Buy and hold,0,1,-0.0724716554264,-0.0724716554264,-0.122396357516
+target_30m,post_legacy,No trade,0,0,0,0,0
+target_30m,post_legacy,Model,0.5,0,0,0,0
+target_30m,post_legacy,Buy and hold,0.5,1,-0.0724716554264,-0.0735840220199,-0.122396357516
+target_30m,post_legacy,No trade,0.5,0,0,0,0
+target_30m,post_legacy,Model,1,0,0,0,0
+target_30m,post_legacy,Buy and hold,1,1,-0.0724716554264,-0.0746950553735,-0.122396357516
+target_30m,post_legacy,No trade,1,0,0,0,0
+target_30m,post_legacy,Model,2,0,0,0,0
+target_30m,post_legacy,Buy and hold,2,1,-0.0724716554264,-0.0769131319367,-0.122396357516
+target_30m,post_legacy,No trade,2,0,0,0,0
+target_60m,holdout,Model,0,2,0.00847572759291,0.00847572759291,-0.0213788145925
+target_60m,holdout,Buy and hold,0,1,0.0159361427847,0.0159361427847,-0.297137345249
+target_60m,holdout,No trade,0,0,0,0,0
+target_60m,holdout,Model,0.5,2,0.00847572759291,0.0060582876449,-0.0225524558303
+target_60m,holdout,Buy and hold,0.5,1,0.0159361427847,0.0147177504487,-0.297137345249
+target_60m,holdout,No trade,0.5,0,0,0,0
+target_60m,holdout,Model,1,2,0.00847572759291,0.0036466408625,-0.0237246903865
+target_60m,holdout,Buy and hold,1,1,0.0159361427847,0.0135008184312,-0.297137345249
+target_60m,holdout,No trade,1,0,0,0,0
+target_60m,holdout,Model,2,2,0.00847572759291,-0.00115933559074,-0.0260649495586
+target_60m,holdout,Buy and hold,2,1,0.0159361427847,0.0110713248623,-0.297137345249
+target_60m,holdout,No trade,2,0,0,0,0
+target_60m,post_legacy,Model,0,0,0,0,0
+target_60m,post_legacy,Buy and hold,0,1,-0.0724716554264,-0.0724716554264,-0.122396357516
+target_60m,post_legacy,No trade,0,0,0,0,0
+target_60m,post_legacy,Model,0.5,0,0,0,0
+target_60m,post_legacy,Buy and hold,0.5,1,-0.0724716554264,-0.0735840220199,-0.122396357516
+target_60m,post_legacy,No trade,0.5,0,0,0,0
+target_60m,post_legacy,Model,1,0,0,0,0
+target_60m,post_legacy,Buy and hold,1,1,-0.0724716554264,-0.0746950553735,-0.122396357516
+target_60m,post_legacy,No trade,1,0,0,0,0
+target_60m,post_legacy,Model,2,0,0,0,0
+target_60m,post_legacy,Buy and hold,2,1,-0.0724716554264,-0.0769131319367,-0.122396357516
+target_60m,post_legacy,No trade,2,0,0,0,0
