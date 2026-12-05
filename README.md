@@ -2,20 +2,21 @@
 
 ## Executive Summary
 
-Can traditional models predict Binance BTC/USDT spot log returns at 5, 15, 30 and 60 minutes well enough to trade? The study uses **613,440 five-minute UTC grid positions** from January 2021 through October 2026 and three nested sets of **17, 72 and 154 features**. It compares econometric models, linear regressions and tree ensembles against a zero-return forecast, using six expanding monthly validation folds and a six-month holdout.
+Can traditional models and sequence learning predict Binance BTC/USDT spot log returns at 5, 15, 30 and 60 minutes well enough to trade? The study uses **613,440 five-minute UTC grid positions** from January 2021 through October 2026 and three nested sets of **17, 72 and 154 features**. It compares econometric models, linear regressions and tree ensembles and an LSTM against a zero-return forecast, using six expanding monthly validation folds and a six-month holdout.
 
-**The run found no statistically reliable improvement over zero and no convincing evidence of tradable alpha.** The largest locked holdout gain was an R² of **0.000762** at 60 minutes, equivalent to a **0.076% reduction in squared error** versus zero.
+**The raw LSTM reduced squared error slightly in all four historical holdout horizons.** No improvement over zero or the traditional champions survived Holm adjustment. Both pipelines underperformed zero in October 2026. The LSTM made no holdout trades under the locked policy, and the traditional champions executed only three at base cost.
 
 ## Research Pipeline
 
 ```mermaid
 flowchart LR
-    A["Binance spot candles"] --> B["Archive checks and UTC grid"]
-    B --> C["Causal features A, B and C<br/>Four forward-return targets"]
-    C --> D["Purged walk-forward validation<br/>Training-only preprocessing"]
-    D --> E["Lock model, features and entry threshold"]
-    E --> F["Holdout forecast scoring<br/>HAC tests and Holm correction"]
-    E --> G["Delayed long/flat backtest<br/>Costs and benchmarks"]
+    A["Binance spot candles"] --> B["Archive checks, UTC grid and forward returns"]
+    B --> C["Traditional ML with feature sets A, B and C"]
+    B --> D["LSTM with nine basic market fields"]
+    C --> E["Purged walk-forward validation and locked models"]
+    D --> E
+    E --> F["Matched forecasts, HAC tests and Holm correction"]
+    E --> G["Locked trading policies and cost sensitivity"]
 ```
 
 ## Data and validation
@@ -47,7 +48,7 @@ The baseline family includes zero, historical mean and rolling mean. The model g
 
 ![Saved SHAP attribution, block permutation importance and Ridge feature-group ablation](figures/feature_attribution_and_ablation.png)
 
-## Key Research Findings
+## Traditional Forecast Results
 
 R² measures squared error relative to zero return. Values below zero favor the baseline.
 
@@ -62,11 +63,40 @@ No configuration in the 136-row pooled validation comparison had a positive impr
 
 ![Validation, holdout and post-legacy forecast skill, with a monthly validation heatmap](figures/forecast_skill_and_stability.png)
 
+## Raw LSTM and Representation Learning
+
+The selected unidirectional LSTM uses **72 tokens, 64 hidden units and one recurrent layer**. Its four-output head is part of a model with **19,460 trainable parameters**. Inputs derive from nine market fields with relative prices, close log returns and log activity. The archived fold masks, longest-horizon purge and a separate inner stopping set govern training. Six candidates were compared on the same December 2025 and March 2026 rows. The selected normalized MSE was **0.734743** versus **0.741041** for the highest-loss candidate. The 36- and 288-token variants scored 0.734799 and 0.735487, respectively. Neither doubling width nor adding a second recurrent layer improved the mean at 72 tokens. Fit histories span 8 to 30 epochs, with 11.6 minutes of cumulative recorded epoch time on the archived Tesla T4.
+
+![Common-row architecture comparison and selected-model training curves](figures/final_architecture_and_training.png)
+
+## Comparative Forecasting Results
+
+Historical holdout rows are matched by UTC timestamp and target. The two benchmark columns use those same rows. The October subset is nested in the historical holdout.
+
+| Horizon | Validation R2, LSTM / Traditional | Holdout R2, LSTM / Traditional | October R2, LSTM / Traditional |
+| --- | ---: | ---: | ---: |
+| 5 min | 0.000078 / 0.001069 | 0.000248 / -0.000884 | -0.000796 / -0.000225 |
+| 15 min | 0.001431 / 0.003713 | 0.000259 / 0.000001 | -0.001043 / -0.000420 |
+| 30 min | 0.000079 / 0.004808 | 0.000719 / 0.000086 | -0.002370 / -0.000190 |
+| 60 min | 0.001302 / 0.007047 | 0.001115 / 0.000762 | -0.003768 / -0.000308 |
+
+All eight historical holdout tests comparing LSTM with its two benchmarks had Holm-adjusted p = 1.000. The architecture selection months are included in pooled validation and marked in the fold chart. The final notebook also reports validation metrics excluding both months. [Comparative metrics](results_summary/final_comparative_forecasts.csv) · [HAC tests](results_summary/final_hac_tests.csv) · [Training history summary](results_summary/final_training.csv)
+
+![Matched forecast skill across validation, historical holdout and October](figures/final_predictive_performance.png)
+
+## Feature Engineering vs. Representation Learning
+
+The A/B/C paired fold results above show small, mixed incremental effects. The raw LSTM improved the historical holdout point estimates across horizons, while the traditional champions led on pooled validation and in October. This compares pipelines with different inputs, learners and selection procedures. [Monthly stability](figures/final_walk_forward_stability.png) · [Feature comparison](figures/final_feature_engineering_comparison.png)
+
 ## Market Regime Analysis
 
 These holdout results are exploratory and the observable regime subsets overlap. At 60 minutes, R² was **+0.001738** in high volatility and **+0.000213** in low volatility. The 5-minute model moved from **−0.001961** to **+0.000232** across the same groups. At 60 minutes, R² was **+0.002050** in bear periods and **−0.000629** in bull periods. Trending windows favored the 60-minute model (**+0.003528**) while the 5-minute model fell below zero (**−0.003025**). All four horizons had small positive point estimates in mean-reverting windows, ranging from **+0.000497 to +0.000841**. The subgroups do not establish persistent regime-specific skill. [Regime metrics and sample counts](results_summary/market_regimes.csv)
 
 ![Holdout skill by observable regime and realized returns by validation-defined forecast bin](figures/regimes_and_forecast_tails.png)
+
+The matched comparison reports sample counts and results for both pipelines in the same regime subsets. Regime membership overlaps. Forecast bins use validation-defined edges and summarize realized returns in the historical holdout. [Matched regime results](results_summary/final_regimes.csv) · [Forecast bins](results_summary/final_quantiles.csv)
+
+![Matched regime differences and forecast-quantile outcomes](figures/final_regimes_and_quantiles.png)
 
 ## Economic Evaluation
 
@@ -83,6 +113,10 @@ Buy and hold returned **+1.350%** at base costs. The 60-minute strategy returned
 
 ![Net returns across costs and holdout equity at base costs](figures/trading_costs_and_equity.png)
 
+The LSTM produced zero trades in every archived cost scenario. Its validation-selected thresholds were 20 bp at 5 and 15 minutes and 40 bp at 30 and 60 minutes. The archived holdout forecasts stayed below these thresholds, so reducing the simulated fee without changing the locked rule did not generate entries. [Threshold evidence](results_summary/final_threshold_crossings.csv) · [Both pipelines and cost scenarios](results_summary/final_economic_evaluation.csv)
+
+![Comparative transaction cost sensitivity and equity](figures/final_trading_and_equity.png)
+
 ## Reproducibility
 
 The linked [summary CSVs](results_summary/) are compact extracts from the archived Parquet tables. They contain forecast metrics, fold results, feature diagnostics, regimes and transaction-cost scenarios. The forecast, feature-set and diagnostics summaries use the same aggregation rules as the analysis notebook. The full archive is required only to rerun the analysis or inspect row-level results.
@@ -90,14 +124,23 @@ The linked [summary CSVs](results_summary/) are compact extracts from the archiv
 1. Install the analysis environment with `python -m pip install -r requirements.txt`.
 2. Place the extracted FULL_MODE archive at `BTC_FULL_MODE/` beside this README. It must contain `manifest.json`, `protocol.json` and `tables/`. To use a different local path, set the `BTC_ARCHIVE_ROOT` environment variable before launching Jupyter. The analysis can also read the nested supplement in the supplied archive layout, or a separately extracted matching supplement selected with `BTC_SUPPLEMENT_ROOT`.
 3. Launch `jupyter lab` from the repository root and run [Bitcoin_Return_Forecasting_Analysis.ipynb](Bitcoin_Return_Forecasting_Analysis.ipynb). The analysis reads saved results and regenerates the figures without fitting models. Set `BTC_FIGURE_DIR` to direct regenerated charts elsewhere.
-4. To reproduce the expensive original run in Colab, use [Bitcoin_Return_Forecasting_Traditional_Models.ipynb](Bitcoin_Return_Forecasting_Traditional_Models.ipynb). It includes its own model dependencies. For the archived date window, set `AS_OF_UTC` to `2026-12-03`. The archive protocol records the original package versions, seed and split configuration. Binance can revise its historical archives.
+4. Run [the final comparative notebook](Bitcoin_Return_Forecasting_Final_Analysis.ipynb) on CPU with both extracted archives. Keep the matching Supplement under BTC_FULL_MODE. Place the LSTM run under Bitcoin_LSTM_Research or set BTC_LSTM_ROOT to the run directory containing manifest.json. The notebook verifies hashes, reconciles archived predictions and regenerates final figures and tables.
+5. To reproduce the expensive original run in Colab, use [Bitcoin_Return_Forecasting_Traditional_Models.ipynb](Bitcoin_Return_Forecasting_Traditional_Models.ipynb). It includes its own model dependencies. For the archived date window, set `AS_OF_UTC` to `2026-12-03`. The archive protocol records the original package versions, seed and split configuration. Binance can revise its historical archives.
 
-The artifact inventory recorded 1,318 files in the main manifest and 502 in the supplement. Their SHA-256 digests matched the extracted files. The three local ZIP containers passed CRC checks. The analysis also checked all 28 saved horizon-by-fold memberships and reproduced the locked holdout R² values from the saved predictions. The supplement retains the existing backtest replay and training-only preprocessing reconstructions. The executed notebook and full research artifacts stay local, including raw data, feature matrices, predictions, checkpoints, archived model objects and ZIP files.
+SHA-256 checks matched all 1,318 entries in the traditional archive, 502 in the Supplement and 73 in the LSTM run. The downloaded LSTM ZIP passed CRC verification. The CPU analysis also checked the integrity of all 17 LSTM checkpoint containers without deserializing weights. The analysis also checked all 28 saved horizon-by-fold memberships and reproduced the locked holdout R² values from the saved predictions. The supplement retains the existing backtest replay and training-only preprocessing reconstructions. The executed notebook and full research artifacts stay local, including raw data, feature matrices, predictions, checkpoints, archived model objects and ZIP files.
 
 ## Limitations
 
 The study is limited to one asset and venue, overlapping returns, dependent validation windows and a short post-legacy slice. Model and threshold selection can favor noise, and the published HAC results depend on the chosen bandwidth. The protocol is designed to control temporal leakage, and the archive checks test split consistency. They do not establish that the wider research process avoided all selection bias. The backtest uses price and cost proxies, with no order-book or fill model. Regime, forecast-tail and attribution analyses are exploratory.
 
-## Next Step
+## Repository Structure
 
-Train an LSTM on basic market data with minimal preprocessing. Compare it with the traditional models and the zero-return baseline using the same four targets, matched evaluation rows and purged fold protocol. Fit transformations on training data and document any sequence warm-up exclusions.
+- [Traditional model training](Bitcoin_Return_Forecasting_Traditional_Models.ipynb)
+- [Traditional results analysis](Bitcoin_Return_Forecasting_Analysis.ipynb)
+- [Raw LSTM training](Bitcoin_Return_Forecasting_LSTM.ipynb)
+- [Executed final CPU analysis](Bitcoin_Return_Forecasting_Final_Analysis.ipynb)
+- [Figures](figures/) and [compact tables](results_summary/)
+
+## Conclusion
+
+Small numerical gains for LSTM in the historical sample did not translate into statistically reliable or repeatable economic gains. The study has yet to evaluate either locked pipeline on a genuinely unseen period.

@@ -65,3 +65,10 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+/Bitcoin_LSTM_Research/
+/.github_refresh/
+/GitHub_Publication/
+/.final_*.py
+/.final_*.log
+!/results_summary/final_*.csv
+*.pt.part
