@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository."
+title: "Bitcoin Short-Horizon Return Forecasting"
+abstract: "A comparison of financial feature engineering and raw-market-input LSTM forecasting for Binance BTC/USDT spot returns."
+type: software
+authors:
+  - given-names: Morteza
+    family-names: Hosseini
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/MortezaHosseini1457/Bitcoin_Return_Forecasting"
+keywords:
+  - bitcoin
+  - time-series
+  - return forecasting
+  - econometrics
+  - LSTM

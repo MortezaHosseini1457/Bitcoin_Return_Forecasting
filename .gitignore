@@ -72,3 +72,9 @@ Thumbs.db
 /.final_*.log
 !/results_summary/final_*.csv
 *.pt.part
+/.polish_run.py
+/.polish_run.log
+/.polish_audit/
+*.pem
+*.key
+credentials.json
